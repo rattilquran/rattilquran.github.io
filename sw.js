@@ -4,7 +4,8 @@
 const CACHE_PREFIX = 'rattil-pwa-v4';
 const SHELL_CACHE = `${CACHE_PREFIX}-shell`;
 const DATA_CACHE = `${CACHE_PREFIX}-data`;
-const AUDIO_CACHE = `${CACHE_PREFIX}-audio`;
+// Keep recitation downloads across service-worker releases.
+const AUDIO_CACHE = 'rattil-pwa-v3-audio';
 const SHELL_FILES = [
   './index.html',
   './manifest.webmanifest',
