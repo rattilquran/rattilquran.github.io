@@ -193,8 +193,11 @@ VIEWS.home = async (root) => {
   $('#home-tiles').innerHTML = tiles.map(([ico, t, d, href]) =>
     `<a class="tile" href="${href}"><span class="ico">${icon(ico, 22)}</span><span class="t">${t}</span><span class="d">${d}</span></a>`).join('');
 
+  // The saved-read summary needs the Quran index to be available first.
+  try { await loadData('quran'); } catch (e) {}
+
   // continue reading
-  if (state.lastRead) {
+  if (state.quran && state.lastRead) {
     const su = surahByNum(state.lastRead.s);
     if (su) {
       $('#home-continue').innerHTML = `
@@ -216,7 +219,6 @@ VIEWS.home = async (root) => {
 
   // ayah of the day (deterministic by date)
   try {
-    await loadData('quran');
     const day = Math.floor(Date.now() / 864e5);
     const picks = [[94, 5], [13, 28], [39, 53], [3, 139], [55, 13], [2, 152], [65, 3], [17, 82], [24, 35], [59, 22], [2, 186], [40, 60]];
     const [s, a] = picks[day % picks.length];
