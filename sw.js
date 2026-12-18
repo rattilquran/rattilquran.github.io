@@ -1,7 +1,7 @@
 'use strict';
 
 // Increment this identifier with each release so installed copies pick up updates.
-const CACHE_PREFIX = 'rattil-pwa-v3';
+const CACHE_PREFIX = 'rattil-pwa-v4';
 const SHELL_CACHE = `${CACHE_PREFIX}-shell`;
 const DATA_CACHE = `${CACHE_PREFIX}-data`;
 const AUDIO_CACHE = `${CACHE_PREFIX}-audio`;
